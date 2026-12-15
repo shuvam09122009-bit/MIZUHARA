@@ -1,5 +1,6 @@
 import logging
 import os
+import asyncio
 from collections import defaultdict, deque
 
 from dotenv import load_dotenv
@@ -199,4 +200,10 @@ async def chat_handler(client: Client, message: Message):
 
 if __name__ == "__main__":
     log.info("Starting %s...", BOT_NAME)
+
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     app.run()
